@@ -1,0 +1,43 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "build",
+      "type": "shell",
+      "command": "g++",
+      "args": [
+        "-g",
+        "./src/main.cpp",
+        "./src/core/*.h",
+        "./src/engine/*.h",
+        "./src/platform/*.h",
+        "-Isrc",
+        "-Isrc/libs/sdl/include",
+        "-Lsrc/libs/sdl/lib",
+        "-lmingw32",
+        "-lSDL3",
+        "-lpsapi",
+        "-o",
+        "./target/app.exe"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": ["$gcc"],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      }
+    },
+    {
+      "label": "copy-dll",
+      "type": "shell",
+      "command": "copy",
+      "args": [
+        ".\\src\\libs\\sdl\\bin\\SDL3.dll",
+        ".\\target\\"
+      ],
+      "problemMatcher": []
+    }
+  ]
+}
